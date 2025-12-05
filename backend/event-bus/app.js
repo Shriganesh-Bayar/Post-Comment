@@ -9,9 +9,10 @@ app.use(cors());
 
 app.post('/events', (req, res) => {
     const event = req.body;
+    console.log(event);
     axios.post('http://localhost:5000/events', event);
     axios.post('http://localhost:5001/events', event);
-    axios.post('http://localhost:5002/events', event);
+    // axios.post('http://localhost:5002/events', event);
     res.send({ success: true });
 });
 
