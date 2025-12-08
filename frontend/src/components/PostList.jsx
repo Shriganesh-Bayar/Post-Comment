@@ -6,7 +6,7 @@ import axios from 'axios';
 const PostList = () => {
     const [posts, setPosts] = useState({});
     const fectchPost = async () => {
-        const result = await axios.get('http://localhost:5000/getPost')  
+        const result = await axios.get('http://localhost:5002/getPost')  
         setPosts(result.data);
     };
     useEffect(() => {
@@ -17,7 +17,7 @@ const PostList = () => {
             <h3>
                 {post.title}
             </h3>
-            <CommentList postId={post.id} />
+            <CommentList comments={post.comments} />
             <FormComment postId={post.id} />
             <hr />
         </div>
